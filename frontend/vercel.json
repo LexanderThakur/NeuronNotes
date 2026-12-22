@@ -2,11 +2,11 @@
   "rewrites": [
     {
       "source": "/api-primary/:path*",
-      "destination": "https://bigbackend.dpdns.org/api/:path*"
+      "destination": "https://bigbackend.dpdns.org/:path*"
     },
     {
       "source": "/api-backup/:path*",
-      "destination": "https://your-render-app.onrender.com/api/:path*"
+      "destination": "https://neuronnotes.onrender.com/:path*"
     },
     {
       "source": "/(.*)",
