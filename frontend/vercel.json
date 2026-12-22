@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api-primary/:path*",
-      "destination": "https://bigbackend.dpdns.org/:path*"
+      "destination": "https://neuron.bigbackend.dpdns.org/:path*"
     },
     {
       "source": "/api-backup/:path*",
