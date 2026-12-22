@@ -1,12 +1,12 @@
 {
   "rewrites": [
     {
-      "source": "/api-primary/:path*",
-      "destination": "https://neuron.bigbackend.dpdns.org/:path*"
+      "source": "/api-primary/(.*)",
+      "destination": "https://neuron.bigbackend.dpdns.org/$1"
     },
     {
-      "source": "/api-backup/:path*",
-      "destination": "https://neuronnotes.onrender.com/:path*"
+      "source": "/api-backup/(.*)",
+      "destination": "https://neuronnotes.onrender.com/$1"
     },
     {
       "source": "/((?!api-primary|api-backup).*)",
