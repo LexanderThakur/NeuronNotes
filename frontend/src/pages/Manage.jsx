@@ -87,11 +87,12 @@ export default function Manage({ view_only = false }) {
 
       const fetched_content = await get_note(note_id);
 
-      let content = fetched_content.content || "";
+      const paddedContent = (fetched_content.content || "").replace(
+        /\s*$/,
+        "\n\n\u200B\n\n\u200B\n\n\u200B\n\n\u200B\n\n\u200B",
+      );
 
-      content = content.replace(/\s*$/, "\n\n\n");
-
-      setContent(fetched_content.content || "");
+      setContent(paddedContent);
       setTitle(fetched_content.name || "");
     } catch (error) {
       console.log(error);
@@ -105,7 +106,8 @@ export default function Manage({ view_only = false }) {
 
   async function handle_save_note() {
     try {
-      await save_note(note_id, title, content);
+      const cleanContent = content.replace(/\u200B/g, "").trimEnd();
+      await save_note(note_id, title, cleanContent);
 
       showSnackbar({
         title: "Saved Successfully",
@@ -142,6 +144,7 @@ export default function Manage({ view_only = false }) {
           sx={{
             display: "flex",
             height: "100vh",
+            overflow: "hidden",
             backgroundColor: "#F8F8F8",
             fontFamily:
               "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
@@ -239,6 +242,8 @@ export default function Manage({ view_only = false }) {
                 display: "flex",
                 flexDirection: "column",
                 height: "100%",
+                minHeight: 0,
+                overflow: "hidden",
                 bgcolor: "#ffffff",
               }}
             >
@@ -310,6 +315,7 @@ export default function Manage({ view_only = false }) {
                       px: 2,
                       pt: 3,
                       pb: 1,
+                      flexShrink: 0,
                     }}
                   >
                     <TextField
@@ -336,8 +342,10 @@ export default function Manage({ view_only = false }) {
                   <Box
                     sx={{
                       flex: 1,
+                      minHeight: 0,
+                      overflowY: "auto",
                       px: 2,
-                      // pb: 3,
+                      pb: 8,
                       display: "flex",
                       flexDirection: "column",
 
@@ -355,8 +363,8 @@ export default function Manage({ view_only = false }) {
 
                       "& .ProseMirror": {
                         flex: 1,
-                        minHeight: "100vh",
-                        overflowY: "auto",
+                        minHeight: "100%",
+                        outline: "none",
                         bgcolor: "#ffffff",
                       },
                     }}
