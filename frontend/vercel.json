@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/api-primary/:path*",
+      "destination": "https://bigbackend.dpdns.org/api/:path*"
+    },
+    {
+      "source": "/api-backup/:path*",
+      "destination": "https://your-render-app.onrender.com/api/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
