@@ -87,10 +87,13 @@ export default function Manage({ view_only = false }) {
 
       const fetched_content = await get_note(note_id);
 
-      const paddedContent = (fetched_content.content || "").replace(
-        /\s*$/,
-        "\n\n\u200B\n\n\u200B\n\n\u200B\n\n\u200B\n\n\u200B",
-      );
+      const rawContent = fetched_content.content || "";
+      const paddedContent = rawContent.trim()
+        ? rawContent.replace(
+            /\s*$/,
+            "\n\n\u200B\n\n\u200B\n\n\u200B\n\n\u200B\n\n\u200B",
+          )
+        : "";
 
       setContent(paddedContent);
       setTitle(fetched_content.name || "");

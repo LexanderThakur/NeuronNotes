@@ -1,4 +1,10 @@
-import { Box, Typography, Divider, TextareaAutosize } from "@mui/material";
+import {
+  Box,
+  Typography,
+  Divider,
+  TextareaAutosize,
+  Button,
+} from "@mui/material";
 import FolderNode from "./FolderNode";
 import { useNavigate, useParams } from "react-router-dom";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
@@ -125,12 +131,43 @@ export default function ProjectBar({ name, treeData, graph, setGraph }) {
 
       <Divider sx={{ backgroundColor: "#222", mb: 2 }} />
 
+      {/* Prominent Graph View button */}
+      <Button
+        fullWidth
+        startIcon={<TimelineIcon />}
+        onClick={() => setGraph(!graph)}
+        sx={{
+          mb: 2,
+          py: 1,
+          px: 1.5,
+          justifyContent: "flex-start",
+          textTransform: "none",
+          fontWeight: 600,
+          fontSize: 14,
+          borderRadius: 2,
+          color: graph ? "#101110" : "#2EC0F9",
+          backgroundColor: graph ? "#2EC0F9" : "rgba(46, 192, 249, 0.1)",
+          border: "1px solid",
+          borderColor: graph ? "#2EC0F9" : "rgba(46, 192, 249, 0.35)",
+          transition: "all 0.2s ease",
+          "&:hover": {
+            backgroundColor: graph ? "#25aee3" : "rgba(46, 192, 249, 0.2)",
+            borderColor: "#2EC0F9",
+            transform: "translateY(-1px)",
+          },
+        }}
+      >
+        {graph ? "Graph View (Active)" : "Knowledge Graph"}
+      </Button>
+
       {/* Section label */}
       <Box
         sx={{
           display: "flex",
-          justifyContent: "end",
-          gap: 1,
+          alignItems: "center",
+          justifyContent: "space-between",
+          mb: 0.5,
+          px: 0.5,
 
           "& .icon-btn": {
             fontSize: 32,
@@ -150,21 +187,29 @@ export default function ProjectBar({ name, treeData, graph, setGraph }) {
           },
         }}
       >
-        <TimelineIcon
-          className="icon-btn"
-          onClick={() => {
-            setGraph(!graph);
+        <Typography
+          variant="caption"
+          sx={{
+            color: "#666",
+            fontWeight: 600,
+            letterSpacing: "0.8px",
+            textTransform: "uppercase",
           }}
-        ></TimelineIcon>
-        <AddIcon
-          className="icon-btn"
-          onClick={() => handle_create_note(project_id, null)}
-        />
+        >
+          Notes
+        </Typography>
 
-        <CreateNewFolderIcon
-          className="icon-btn"
-          onClick={() => setOpenCreateFolder(true)}
-        />
+        <Box sx={{ display: "flex", gap: 1 }}>
+          <AddIcon
+            className="icon-btn"
+            onClick={() => handle_create_note(project_id, null)}
+          />
+
+          <CreateNewFolderIcon
+            className="icon-btn"
+            onClick={() => setOpenCreateFolder(true)}
+          />
+        </Box>
       </Box>
 
       {/* Folder tree */}
