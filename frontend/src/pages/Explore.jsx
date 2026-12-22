@@ -16,8 +16,13 @@ export default function Explore() {
 
     get_to_follow(page)
       .then((data) => {
-        setArr(data.results);
-        setTotalPages(data.total_pages);
+        setArr(data?.results || []);
+        setTotalPages(data?.total_pages || 1);
+      })
+      .catch((err) => {
+        console.error(err);
+        setArr([]);
+        setTotalPages(1);
       })
       .finally(() => {
         setLoading(false);

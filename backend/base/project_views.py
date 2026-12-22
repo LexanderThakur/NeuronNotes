@@ -197,8 +197,8 @@ def paginated_explore(request):
             .exclude(followlink__user=request.user)\
             .exclude(owner=request.user)\
             .distinct()
-    projects=projects[start:end]
-    total_count = projects.count() 
+    total_count = projects.count()
+    projects = projects[start:end]
     data = [
         {
             "id": p.id,

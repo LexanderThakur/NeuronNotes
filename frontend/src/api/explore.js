@@ -22,7 +22,7 @@ export const follow = async (id) => {
 
 export const get_to_follow = async (page = 1) => {
   try {
-    const response = await fetch(api + `/projects/explore?page=${page}`, {
+    const response = await fetch(api + `/projects/explore/?page=${page}`, {
       method: "GET",
       credentials: "include",
     });
@@ -31,7 +31,7 @@ export const get_to_follow = async (page = 1) => {
     console.log(data);
     if (!response.ok) {
       console.log(data);
-      return [];
+      return { results: [], total_pages: 1 };
     }
     return data;
   } catch (err) {
