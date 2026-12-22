@@ -9,7 +9,7 @@
       "destination": "https://neuronnotes.onrender.com/:path*"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!api-primary|api-backup).*)",
       "destination": "/index.html"
     }
   ]
